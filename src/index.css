@@ -1,0 +1,237 @@
+@import "tailwindcss";
+
+/* ===== 设计稿品牌变量（保持与 colors_and_type.css 一致） ===== */
+:root {
+  /* ===== Brand Colors ===== */
+  --color-primary: #2563EB;
+  --color-primary-light: #3B82F6;
+  --color-primary-glow: #DBEAFE;
+  --color-primary-dark: #1E40AF;
+  --color-primary-text-on-dark: #FFFFFF;
+
+  /* ===== Neutral Colors ===== */
+  --color-bg: #F3F4F6;
+  --color-surface: #FFFFFF;
+  --color-text: #1F2937;
+  --color-text-secondary: #6B7280;
+  --color-text-tertiary: #9CA3AF;
+  --color-border: #E5E7EB;
+  --color-border-light: #F3F4F6;
+
+  /* ===== State / Semantic Colors ===== */
+  --state-success: #10B981;
+  --state-success-light: #D1FAE5;
+  --state-warning: #F59E0B;
+  --state-warning-light: #FEF3C7;
+  --state-error: #EF4444;
+  --state-error-light: #FEE2E2;
+  --state-info: #8B5CF6;
+  --state-info-light: #EDE9FE;
+
+  /* ===== Task Type Colors ===== */
+  --color-task-theory: #3B82F6;
+  --color-task-practice: #10B981;
+  --color-task-review: #F59E0B;
+  --color-task-test: #8B5CF6;
+
+  /* ===== Typography ===== */
+  --font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* ===== Border Radius ===== */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* ===== Shadows ===== */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+
+  /* ===== Layout ===== */
+  --sidebar-width: 220px;
+  --content-max-width: 1200px;
+}
+
+/* ===== Tailwind v4 主题映射 ===== */
+@theme inline {
+  --color-primary: var(--color-primary);
+  --color-primary-light: var(--color-primary-light);
+  --color-primary-glow: var(--color-primary-glow);
+  --color-primary-dark: var(--color-primary-dark);
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-text: var(--color-text);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-tertiary: var(--color-text-tertiary);
+  --color-border: var(--color-border);
+  --color-task-theory: var(--color-task-theory);
+  --color-task-practice: var(--color-task-practice);
+  --color-task-review: var(--color-task-review);
+  --color-task-test: var(--color-task-test);
+  --font-sans: var(--font-family);
+  --sidebar-width: 220px;
+}
+
+/* ===== Base Styles ===== */
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== 自定义滚动条隐藏 ===== */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ===== 导航项样式（保持与设计稿一致） ===== */
+.nav-item {
+  color: #6B7280;
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.nav-item:hover {
+  background-color: #F9FAFB;
+  color: #1F2937;
+}
+.nav-item[data-active="true"] {
+  position: relative;
+  font-weight: 500;
+  background-color: #DBEAFE;
+  color: #2563EB;
+}
+.nav-item[data-active="true"]::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 16px;
+  background-color: #2563EB;
+  border-radius: 0 2px 2px 0;
+}
+
+/* ===== 自定义 range slider 样式 ===== */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #E5E7EB;
+  border-radius: 9999px;
+  height: 6px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  background: #2563EB;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.3);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  background: #2563EB;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.3);
+}
+
+/* ===== 动画过渡 ===== */
+.fade-in {
+  animation: fadeIn 200ms ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-in {
+  animation: slideIn 250ms ease;
+}
+@keyframes slideIn {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+/* ===== 卡片悬停效果 ===== */
+.card-hover {
+  transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+.card-hover:hover {
+  border-color: #BFDBFE;
+  box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.1);
+  transform: translateY(-2px);
+}
+
+/* ===== 主按钮统一样式 ===== */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  background-color: #2563EB;
+  color: #FFFFFF;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  transition: background-color 150ms ease, transform 100ms ease;
+  cursor: pointer;
+  border: none;
+}
+.btn-primary:hover { background-color: #3B82F6; }
+.btn-primary:active { transform: scale(0.95); }
+.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* ===== 次按钮统一样式 ===== */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  background-color: #FFFFFF;
+  color: #374151;
+  border: 1px solid #E5E7EB;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  transition: background-color 150ms ease, transform 100ms ease;
+  cursor: pointer;
+}
+.btn-secondary:hover { background-color: #F9FAFB; }
+.btn-secondary:active { transform: scale(0.95); }
+
+/* ===== 缩放弹跳动画 ===== */
+@keyframes scaleIn {
+  0% { transform: scale(0.5); opacity: 0; }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.animate-scale-in {
+  animation: scaleIn 300ms ease-out;
+}
+
+/* ===== 进度条增长动画 ===== */
+@keyframes growWidth {
+  from { width: 0%; }
+}
+.animate-grow {
+  animation: growWidth 600ms ease-out forwards;
+}
+
+/* ===== Toast 提示动画 ===== */
+@keyframes toastSlideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.toast-enter {
+  animation: toastSlideUp 250ms ease-out;
+}
